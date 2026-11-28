@@ -5,7 +5,7 @@ const USER_TOKEN = process.env.DISCORD_USER_TOKEN;
 
 // Stream Configuration
 const STREAM_TITLE = 'Farming Badge | Chill Vibes';
-const STREAM_URL = 'https://twitch.tv/yourchannel'; // Can be any URL
+const STREAM_URL = 'https://youtu.be/F8zz6RTVLNk?si=vtINioglFUEKEHZU'
 
 const client = new Client({
   intents: [
@@ -20,7 +20,7 @@ client.once('ready', async () => {
   // Set the activity to "Streaming"
   await client.user.setActivity(STREAM_TITLE, {
     type: ActivityType.Streaming,
-    url: https://youtube.com/shorts/rcXv9totKfA?si=4ngaU1USN-OjCZzy
+    url: STREAM_URL
   });
 
   console.log(`[Stealth] Activity set to: ${STREAM_TITLE}`);
