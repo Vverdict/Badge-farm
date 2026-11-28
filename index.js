@@ -33,4 +33,4 @@ client.on('warn', console.warn);
 
 // Start the client
 if (!USER_TOKEN) {
-  console.error('Error: DISCORD_USER_TOKEN environment
+  console.error('Error: DISCORD_USER_TOKEN environment variable is missing.');
