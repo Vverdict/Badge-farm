@@ -1,3 +1,6 @@
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('Unhandled Rejection at:', promise, 'reason:', reason);
+});
 const { Client, GatewayIntentBits, ActivityType } = require('discord.js');
 
 // Your Personal Account Token (User Token)
