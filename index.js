@@ -20,7 +20,7 @@ client.once('ready', async () => {
   // Set the activity to "Streaming"
   await client.user.setActivity(STREAM_TITLE, {
     type: ActivityType.Streaming,
-    url: STREAM_URL
+    url: https://youtube.com/shorts/rcXv9totKfA?si=4ngaU1USN-OjCZzy
   });
 
   console.log(`[Stealth] Activity set to: ${STREAM_TITLE}`);
