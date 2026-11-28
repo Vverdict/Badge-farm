@@ -9,6 +9,10 @@ const STREAM_URL = 'https://www.youtube.com/watch?v=rcXv9totKfA';
 
 // Debug: Verify token is loaded
 console.log('Token loaded:', USER_TOKEN ? `Yes (starts with ${USER_TOKEN.substring(0, 10)}...)` : 'No');
+if (USER_TOKEN) {
+  console.log('Token length:', USER_TOKEN.length);
+  console.log('Token parts:', USER_TOKEN.split('.').length);
+}
 
 const client = new Client({
   intents: [
@@ -24,6 +28,10 @@ process.on('unhandledRejection', (reason, promise) => {
 
 process.on('uncaughtException', (err) => {
   console.error('Uncaught Exception:', err);
+});
+
+process.on('exit', (code) => {
+  console.log(`Process exiting with code: ${code}`);
 });
 
 // Connection timeout
@@ -59,6 +67,11 @@ client.on('disconnect', () => {
 client.on('reconnecting', () => {
   console.log('[Stealth] Reconnecting...');
 });
+
+// Keep the process alive
+setInterval(() => {
+  console.log('[Stealth] Heartbeat - Client is alive');
+}, 60000);
 
 // Start the client
 if (!USER_TOKEN) {
